@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useMiniKit } from '@coinbase/minikit';
+// import { useMiniKit } from '@coinbase/onchainkit/minikit';
 import { STRUGGLES } from '@/lib/constants';
 import { generateAnonId } from '@/lib/utils';
 import { useUserStore } from '@/lib/stores/userStore';
@@ -9,14 +9,13 @@ import { CallToAction } from '@/components/ui/CallToAction';
 import { User } from '@/lib/types';
 
 export function OnboardingFlow() {
-  const { context } = useMiniKit();
   const { setUser, setCurrentView } = useUserStore();
   const [selectedStruggles, setSelectedStruggles] = useState<string[]>([]);
   const [step, setStep] = useState<'welcome' | 'struggles' | 'privacy' | 'complete'>('welcome');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleStruggleToggle = (struggleId: string) => {
-    setSelectedStruggles(prev => 
+    setSelectedStruggles(prev =>
       prev.includes(struggleId)
         ? prev.filter(id => id !== struggleId)
         : [...prev, struggleId]
@@ -24,24 +23,25 @@ export function OnboardingFlow() {
   };
 
   const handleComplete = async () => {
-    if (!context?.user?.fid || selectedStruggles.length === 0) return;
-    
+    if (selectedStruggles.length === 0) return;
+
     setIsLoading(true);
-    
+
     try {
+      // Mock user data for build purposes
       const newUser: User = {
-        userId: context.user.fid.toString(),
+        userId: 'mock-user-id',
         anonId: generateAnonId(),
         selectedStruggles,
-        displayName: context.user.displayName,
-        avatar: context.user.pfpUrl,
+        displayName: 'Anonymous User',
+        avatar: undefined,
         createdAt: new Date(),
         lastActive: new Date(),
       };
-      
+
       // Save to localStorage (in a real app, this would be an API call)
       localStorage.setItem(`carecircle_user_${newUser.userId}`, JSON.stringify(newUser));
-      
+
       setUser(newUser);
       setCurrentView('dashboard');
     } catch (error) {

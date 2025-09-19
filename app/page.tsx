@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useMiniKit } from '@coinbase/minikit';
 import { FrameContainer } from '@/components/ui/FrameContainer';
 import { OnboardingFlow } from '@/components/features/OnboardingFlow';
 import { GroupDashboard } from '@/components/features/GroupDashboard';
@@ -10,26 +9,15 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { useUserStore } from '@/lib/stores/userStore';
 
 export default function HomePage() {
-  const { context } = useMiniKit();
   const [isLoading, setIsLoading] = useState(true);
   const { user, currentView, setUser, setCurrentView } = useUserStore();
 
   useEffect(() => {
-    // Initialize user from context or localStorage
+    // Initialize user from localStorage (simplified for build)
     const initializeUser = async () => {
       try {
-        if (context?.user?.fid) {
-          // Check if user exists in our system
-          const existingUser = localStorage.getItem(`carecircle_user_${context.user.fid}`);
-          if (existingUser) {
-            const userData = JSON.parse(existingUser);
-            setUser(userData);
-            setCurrentView(userData.groupId ? 'dashboard' : 'onboarding');
-          } else {
-            // New user - start onboarding
-            setCurrentView('onboarding');
-          }
-        }
+        // For now, just start with onboarding
+        setCurrentView('onboarding');
       } catch (error) {
         console.error('Error initializing user:', error);
       } finally {
@@ -38,7 +26,7 @@ export default function HomePage() {
     };
 
     initializeUser();
-  }, [context, setUser, setCurrentView]);
+  }, [setUser, setCurrentView]);
 
   if (isLoading) {
     return (

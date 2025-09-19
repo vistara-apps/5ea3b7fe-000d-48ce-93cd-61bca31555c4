@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "CareCircle",
+    "subtitle": "Built with Zara",
+    "description": "CareCircle is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://5ea3b7fe000d48ce93cd61bca31555c4-e92j.vercel.app",
+    "splashImageUrl": "https://5ea3b7fe000d48ce93cd61bca31555c4-e92j.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://5ea3b7fe000d48ce93cd61bca31555c4-e92j.vercel.app/image.png",
+    "tagline": "CareCircle",
+    "screenshotUrls": [
+      "https://5ea3b7fe000d48ce93cd61bca31555c4-e92j.vercel.app/screenshot.png",
+      "https://5ea3b7fe000d48ce93cd61bca31555c4-e92j.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://5ea3b7fe000d48ce93cd61bca31555c4-e92j.vercel.app/api/webhook"
+  }
+}
